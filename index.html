@@ -99,7 +99,7 @@ button:hover {
     TAP SCREEN
   </button>
 
-  <p id="count">0 / 10 taps</p>
+  <p id="count">0 / 100 taps</p>
 
   <p style="font-size:10px">
     VISUAL SIMULATION ONLY
@@ -124,9 +124,9 @@ function tapUnlock() {
   taps++;
 
   document.getElementById("count").textContent =
-    taps + " / 10 taps";
+    taps + " / 100 taps";
 
-  if (taps >= 10) {
+  if (taps >= 100) {
     restore();
   }
 }
