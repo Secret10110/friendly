@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device Security</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #050505;
+  color: #ff3030;
+  font-family: monospace;
+  text-align: center;
+  min-height: 100vh;
+  overflow: auto;
+}
+
+.container {
+  padding: 12vh 20px 40px;
+}
+
+h1 {
+  font-size: clamp(35px, 9vw, 65px);
+  text-shadow: 0 0 20px red;
+  animation: flicker .5s infinite;
+}
+
+.panel {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 25px;
+  border: 2px solid red;
+  background: #180000;
+  box-shadow: 0 0 30px #ff000066;
+}
+
+.lock {
+  font-size: 75px;
+  margin: 20px;
+}
+
+button {
+  background: darkred;
+  color: white;
+  border: 2px solid red;
+  padding: 16px 30px;
+  font-family: monospace;
+  font-size: 18px;
+  cursor: pointer;
+  margin: 15px;
+}
+
+button:hover {
+  background: red;
+}
+
+#result {
+  display: none;
+  color: lime;
+  font-size: 35px;
+  margin-top: 20vh;
+}
+
+#exit {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font-size: 12px;
+  padding: 8px;
+}
+
+@keyframes flicker {
+  50% { opacity: .65; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="lockscreen">
+
+  <div class="lock">🔒</div>
+
+  <h1>DEVICE LOCKED</h1>
+
+  <div class="panel">
+    <h2>SECURITY ALERT</h2>
+    <p>SIMULATED DEVICE LOCK SCREEN</p>
+    <p>VISUAL SECURITY TEST ACTIVE</p>
+    <p>ACCESS STATUS: SIMULATED</p>
+  </div>
+
+  <h2 id="message">TAP TO RESTORE ACCESS</h2>
+
+  <button onclick="tapUnlock()">
+    TAP SCREEN
+  </button>
+
+  <p id="count">0 / 10 taps</p>
+
+  <p style="font-size:10px">
+    VISUAL SIMULATION ONLY
+  </p>
+
+</div>
+
+<div id="result">
+  <h1>ACCESS RESTORED</h1>
+  <p>DEVICE SYSTEM NORMAL</p>
+  <button onclick="location.reload()">RESTART</button>
+</div>
+
+<button id="exit" onclick="restore()">
+  EXIT
+</button>
+
+<script>
+let taps = 0;
+
+function tapUnlock() {
+  taps++;
+
+  document.getElementById("count").textContent =
+    taps + " / 10 taps";
+
+  if (taps >= 10) {
+    restore();
+  }
+}
+
+function restore() {
+  document.getElementById("lockscreen").style.display = "none";
+  document.getElementById("result").style.display = "block";
+  document.getElementById("exit").style.display = "none";
+  document.body.style.background = "#050505";
+}
+</script>
+
+</body>
+</html>
